@@ -1,13 +1,13 @@
 class Solution {
 public:
     bool isMiddleElementUnique(vector<int>& nums) {
-        unordered_map<int,int>um;
+        int count=0;
         for(auto i : nums){
-            um[i]++;
+            if(i==nums[(nums.size()/2)]){
+                count++;
+            }
         }
-        if(um[(nums[nums.size()/2])] >=2) {
-            return false;
-        }
-        return true;
+        if(count==1) return true;
+        return false;
     }
 };
