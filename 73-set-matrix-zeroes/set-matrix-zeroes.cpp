@@ -1,25 +1,49 @@
 class Solution {
 public:
     void setZeroes(vector<vector<int>>& matrix) {
-        vector<pair<int,int>>columns;
-        
-     for(int i=0;i<matrix.size();i++){
-        for(int j=0;j<matrix[i].size();j++){
-            if(matrix[i][j]==0){
-                columns.push_back({i,j});
+        int m=matrix.size();
+        int n=matrix[0].size();
+        bool isfirstzero=false;
+        bool isfirstcolzero=false;
+        for(int i=0;i<m;i++){
+            if(matrix[i][0]==0){
+                isfirstzero=true;
+                break;
             }
         }
-     }
-     for(auto i : columns){
-        int row=i.first;
-        int col=i.second;
-        for(int k=0;k<matrix.size();k++){
-             for(int j=0;j<matrix[k].size();j++){
-                 if(k==row || j==col){
-                    matrix[k][j]=0;
-                 }
-        }            
+        for(int i=0;i<n;i++){
+            if(matrix[0][i]==0){
+                isfirstcolzero=true;
+                break;
+            }
         }
-     }   
+        for(int i=1;i<m;i++){
+            for(int j=1;j<n;j++){
+                if(matrix[i][j]==0){
+                    matrix[i][0]=0;
+                    matrix[0][j]=0;
+                }
+            }
+        }
+        for(int i=1;i<m;i++){
+            for(int j=1;j<n;j++){
+                if(matrix[i][0]==0 || matrix[0][j]==0){
+                    matrix[i][j]=0;
+                }
+            }
+        }
+        if(isfirstzero){
+            for(int i=0;i<m;i++){
+                matrix[i][0]=0;
+            }
+        }
+        if(isfirstcolzero){
+            for(int j=0;j<n;j++){
+                matrix[0][j]=0;
+            }
+        }
+
+
+
     }
 };
