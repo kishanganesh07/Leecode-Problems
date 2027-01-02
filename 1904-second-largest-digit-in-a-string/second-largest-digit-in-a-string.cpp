@@ -1,15 +1,20 @@
 class Solution {
 public:
     int secondHighest(string s) {
-        set<int>arr;
-        for(char i : s){
+        int first=-1;
+        int second=-1;
+        for(auto i : s){
             if(isdigit(i)){
-                arr.insert(i-'0');
+               int num = i - '0';
+                if (num > first) {
+                    second = first;
+                    first = num;
+                } else if (num < first && num > second) {
+                    second = num;
+                }
             }
         }
-          if (arr.size() < 2) {
-            return -1;
-        }
-        return *next(arr.rbegin());
+        return second;
+
     }
 };
